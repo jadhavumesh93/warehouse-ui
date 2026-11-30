@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./auth";
 
@@ -10,8 +10,15 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // ✅ Redirect in a useEffect to prevent "Cannot update a component while rendering" errors
+  useEffect(() => {
+    if (user) {
+      nav("/map", { replace: true });
+    }
+  }, [user, nav]);
+
+  // If user is already logged in, render nothing while the useEffect redirects
   if (user) {
-    nav("/map", { replace: true });
     return null;
   }
 
@@ -21,8 +28,11 @@ export default function LoginPage() {
     setBusy(true);
     const err = await login(username, password);
     setBusy(false);
-    if (err) setError(err);
-    else nav("/map", { replace: true });
+    if (err) {
+      setError(err);
+    }
+    // Note: We don't need to call nav() here. The useEffect above 
+    // will automatically redirect once the `user` state updates.
   }
 
   return (
