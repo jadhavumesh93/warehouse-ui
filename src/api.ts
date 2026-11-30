@@ -46,7 +46,7 @@ async function tryRefresh(): Promise<boolean> {
 export interface ApiResult<T = any> {
   ok: boolean;
   status: number;
-  data: T;
+  data: T & { detail?: string; error?: string; field?: string };
 }
 
 export async function api<T = any>(
