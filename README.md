@@ -23,13 +23,13 @@ The backend (API) repository is available here: [https://github.com/jadhavumesh9
    
    Copy .env.example to .env and set the API URL:
    
-   The frontend supports VITE_API_BASE_URL, REACT_APP_API_BASE_URL, and API_BASE_URL. For local development, set:
+   The frontend supports `VITE_API_BASE_URL`, `REACT_APP_API_BASE_URL`, and `API_BASE_URL`. For local development, set:
 
    ```
    VITE_API_BASE_URL=http://127.0.0.1:8000
    ```
    
-   (Note: In the hosted Vercel environment, API_BASE_URL is used to bypass Vercel's sensitive prefix restrictions, which is handled by the custom envPrefix in vite.config.ts).
+   (Note: In the hosted Vercel environment, `API_BASE_URL` is used to bypass Vercel's sensitive prefix restrictions, which is handled by the custom envPrefix in vite.config.ts).
 
 3. **Start the Development Server:**
    ```
