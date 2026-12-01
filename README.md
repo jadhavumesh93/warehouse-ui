@@ -22,9 +22,14 @@ The backend (API) repository is available here: [https://github.com/jadhavumesh9
 2. **Environment Variables:**
    
    Copy .env.example to .env and set the API URL:
+   
+   The frontend supports VITE_API_BASE_URL, REACT_APP_API_BASE_URL, and API_BASE_URL. For local development, set:
+
    ```
    VITE_API_BASE_URL=http://127.0.0.1:8000
    ```
+   
+   (Note: In the hosted Vercel environment, API_BASE_URL is used to bypass Vercel's sensitive prefix restrictions, which is handled by the custom envPrefix in vite.config.ts).
 
 3. **Start the Development Server:**
    ```
@@ -54,8 +59,8 @@ The backend (API) repository is available here: [https://github.com/jadhavumesh9
    Recorded Results: 3 tests passing (covering map rendering, load/unload workflow, and auditor role restrictions).
 
 ## Documentation:
-- DESIGN.md - Architecture, assumptions, trade-offs, and requirement traceability.
-- AI_USAGE.md - Notes on AI tools used and verification steps.
+- [DESIGN.md](https://github.com/jadhavumesh93/warehouse-ui/blob/main/DESIGN.md) - Architecture, assumptions, trade-offs, and requirement traceability.
+- [AI_USAGE.md](https://github.com/jadhavumesh93/warehouse-ui/blob/main/AI_USAGE.md) - Notes on AI tools used and verification steps.
 
 ## Demo Accounts (Hosted):
 The hosted database is seeded with the following accounts (passwords are supplied in the submission form):
