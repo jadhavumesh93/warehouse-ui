@@ -1,75 +1,73 @@
-# React + TypeScript + Vite
+# Warehouse Management System - UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the React + TypeScript frontend for the Warehouse Management System. 
+The backend (API) repository is available here: [https://github.com/jadhavumesh93/warehouse-api](https://github.com/jadhavumesh93/warehouse-api).
 
-Currently, two official plugins are available:
+## Hosted Services
+- **Hosted UI:** [https://warehouse-ui-zeta.vercel.app/](https://warehouse-ui-zeta.vercel.app/)
+- **Hosted API:** [https://warehouse-api-z190.onrender.com/health](https://warehouse-api-z190.onrender.com/health)
+- **Browser Login URL:** [https://warehouse-ui-zeta.vercel.app/](https://warehouse-ui-zeta.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Supported Runtime
+- **Node.js:** v18+ (Tested on v20)
+- **Package Manager:** npm
 
-## React Compiler
+## Local Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Install dependencies:**
+   ```
+   npm install
+   ```
 
-## Expanding the ESLint configuration
+2. **Environment Variables:**
+   
+   Copy .env.example to .env and set the API URL:
+   ```
+   VITE_API_BASE_URL=http://127.0.0.1:8000
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+3. **Start the Development Server:**
+   ```
+   npm start
+   ```
+   The UI will be available at http://127.0.0.1:3000 (or the port specified by PORT).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Testing (Playwright):
+   The project includes end-to-end tests using Playwright. Ensure the API and UI servers are running locally before executing tests.
+   1. Install Chromium for Playwright:
+   ```
+   npx playwright install chromium
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   2. Set Environment Variables:
+   ```
+   set EVAL_ADMIN_USERNAME=demo_admin
+   set EVAL_ADMIN_PASSWORD=your_password
+   # ... (set the other 4 EVAL_* variables)
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   3. Run Tests:
+   ```
+   npm test
+   ```
 
-```
+   Recorded Results: 3 tests passing (covering map rendering, load/unload workflow, and auditor role restrictions).
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Documentation:
+- DESIGN.md - Architecture, assumptions, trade-offs, and requirement traceability.
+- AI_USAGE.md - Notes on AI tools used and verification steps.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Demo Accounts (Hosted):
+The hosted database is seeded with the following accounts (passwords are supplied in the submission form):
+- Admin : `demo_admin`
+- Auditor : `demo_auditor`
+- Technician : `demo_technician`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Known Limitations:
+- **Cold Starts**: The API is hosted on Render and the database on Neon (both free tiers). They will sleep after 15 minutes of inactivity, causing a 30-50 second delay on the first request. Once active, the 3-second polling meets the 5-second freshness requirement.
 
-```
+- **Token Revocation**: JWT access tokens are not blacklisted on logout. Deactivating a user prevents future token refreshes, but an existing access token remains valid until it expires (30 minutes).
+
+- **Hard Deletes**: Unloading a pallet is a hard delete (removes the DB row). There is no historical audit log of unloaded pallets.
+
+- **Historical Chart**: Seed data provides 6 days of history; the 7th day is computed live.
